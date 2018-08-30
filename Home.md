@@ -1,9 +1,9 @@
-##Welcome to the XrmUnitTest wiki!
+# Welcome to the XrmUnitTest wiki!
 
-###Videos
+## Videos
 * **[Automated Crm Tests With Open Source Tools](https://www.youtube.com/watch?v=dRz1X6pdsk4)** - A walk through of how to start using XrmUnitTest, and a comparing it between MSFakes, and [FakeXrmEasy](https://github.com/jordimontana82/fake-xrm-easy):
 
-###How to Use
+## How to Use
 * **Entity Builders** - Entity Builders fluent builders that are used to help make Unit Tests DRY and easier to read, by easing the amount of code required to instantiate data.  Check out the LeadBuilder in XrmUnitTest.Test.Builder namespace for an example of how to use one, and the DLaB.Xrm.LocalCrm.Tests.LocalCrmDatabaseOrganizationServiceExecuteTests for how it is used:
 
 ```C#
@@ -32,5 +32,5 @@ var lead = new LeadBuilder
 ```
 You can see that the lead has some custom attributes that are being set, as well add Address1, Address2, the do not contact fields, Email, Name, and Phone.  The test doesn't care what the actual values are, just that they are populated, so this removes the need to have duplicate initialization values throughout your project, as well as makes it extremely readable as to what data you need.  Other methods could be added such as .WithFranceAddress() for example, if you need an address that isn't in the United States.
 
-###How to Extend
+## How to Extend
 Coming Soon
