@@ -1,4 +1,3 @@
-## DLaB.Xrm
 The main part of the library, with code that is applicable anywhere.
 * **ActivePropertyInfo\<T\> where T : Entity** and **LateBoundActivePropertyInfo**
   * Determines the Active Attribute info for the Entity. Includes the following information:
