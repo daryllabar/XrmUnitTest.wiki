@@ -8,5 +8,4 @@ Since IL Merging isn't technically supported by Microsoft, the code is available
 **Note:** For simplicity sake, This documentation will refer to namespaces without the potential source prefix.  So `Source.DLaB.Xrm` will just be listed as `DLaB.Xrm`
 
 * [DLaB.Xrm](https://github.com/daryllabar/XrmUnitTest/wiki/Namespace:-DLaB.Xrm)
-* [DLaB.Xrm.Comparers](https://github.com/daryllabar/XrmUnitTest/wiki/Namespace:-DLaB.Xrm.Comparers)
 * [DLaB.Xrm.Exceptions](https://github.com/daryllabar/XrmUnitTest/wiki/Namespace:-DLaB.Xrm.Exceptions)
