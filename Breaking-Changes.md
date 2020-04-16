@@ -1,3 +1,5 @@
+Any time a breaking change will at least the minor number should be incremented.  Below is a list of breaking changes and the fixes required.
+
 ## 2.3.0.1
 **DLaB.Xrm.Test.Builders.EntityBuilder** has been renamed to **DLaB.Xrm.Test.Builders.DLaBBuilder** and an extra generic parameter has been added.
 
