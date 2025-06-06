@@ -1,7 +1,7 @@
 # Welcome to the XrmUnitTest wiki!
 
 ## Initial Setup
-Either check out the Example project (https://github.com/daryllabar/XrmUnitTest) or utilize the Visual Studio Solution Accelerator in the XrmToolBox to quickly setup XrmUnitTest in your own project.
+Either check out the Example project (https://github.com/daryllabar/XrmUnitTest.Example) or utilize the Visual Studio Solution Accelerator in the XrmToolBox to quickly setup XrmUnitTest in your own project.
 
 ## Videos
 * **[Automated Crm Tests With Open Source Tools](https://www.youtube.com/watch?v=dRz1X6pdsk4)** - A walk through of how to start using XrmUnitTest, and a comparing it between MSFakes, and [FakeXrmEasy](https://github.com/jordimontana82/fake-xrm-easy):
