@@ -1,4 +1,3 @@
-# Id Generator
 Use the Id Generator to generate friendly Id definitions for your unit tests..
 
 # Id Generator Input Formats
