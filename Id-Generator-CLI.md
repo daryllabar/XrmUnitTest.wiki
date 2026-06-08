@@ -1,4 +1,4 @@
-Use the Id Generator CLI (`xrm-id-gen`) to generate `Id<T>` definitions for XrmUnitTest from the command line or from AI coding assistants such as Cursor.
+Use the Id Generator CLI (`id-gen`) to generate `Id<T>` definitions for DataverseUnitTest from the command line or from AI coding assistants such as Cursor.
 
 This complements the [Id Generator](Id-Generator) WinForms tool and reuses the same parsing and output logic.
 
@@ -38,7 +38,7 @@ dotnet tool install -g --add-source IdGenerator.Cli/bin/Release XrmUnitTest.IdGe
 Then run anywhere:
 
 ```powershell
-xrm-id-gen --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
+id-gen --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
 ```
 
 Releases may also include a pre-built tool package (`IdGenerator.Cli.zip`) from GitHub Actions.
@@ -48,7 +48,7 @@ Releases may also include a pre-built tool package (`IdGenerator.Cli.zip`) from 
 ## Command reference
 
 ```text
-xrm-id-gen [input] [options]
+id-gen [input] [options]
 ```
 
 ### Input options
@@ -212,7 +212,7 @@ dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSetti
 Use this when you want new GUIDs but the same property/class structure:
 
 ```powershell
-xrm-id-gen --settings-file .cursor/IdGeneratorSettings.json --from-csharp path/to/MyTest.cs
+id-gen --settings-file .cursor/IdGeneratorSettings.json --from-csharp path/to/MyTest.cs
 ```
 
 From stdin (PowerShell):
@@ -232,7 +232,7 @@ dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSetti
 Use `--seed` when you need reproducible GUIDs:
 
 ```powershell
-xrm-id-gen --seed 42 --settings-file .cursor/IdGeneratorSettings.json --input "Account 2"
+id-gen --seed 42 --settings-file .cursor/IdGeneratorSettings.json --input "Account 2"
 ```
 
 Without `--seed`, GUIDs are random (normal test usage).
@@ -240,7 +240,7 @@ Without `--seed`, GUIDs are random (normal test usage).
 ### Read input from a file
 
 ```powershell
-xrm-id-gen --settings-file .cursor/IdGeneratorSettings.json --input-file entities.txt
+id-gen --settings-file .cursor/IdGeneratorSettings.json --input-file entities.txt
 ```
 
 Example `entities.txt`:
@@ -291,7 +291,7 @@ dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSetti
 If the global tool is installed:
 
 ```powershell
-xrm-id-gen --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
+id-gen --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
 ```
 
 ### Cursor project skill
@@ -315,7 +315,7 @@ Clone or copy that skill into other projects if needed.
 
 1. Determine required entity types and counts from the test being written.
 2. Build entity input using the formats above.
-3. Run `xrm-id-gen` (or `dotnet run --project IdGenerator.Cli`).
+3. Run `id-gen` (or `dotnet run --project IdGenerator.Cli`).
 4. Paste stdout into the test's nested IDs helper class.
 5. Do **not** manually create GUIDs or guess container/property naming.
 
@@ -350,19 +350,19 @@ public class ContactIds
 ### Mixed entities on one CLI line
 
 ```powershell
-xrm-id-gen --input "Account|Contact 4|SystemUser 2"
+id-gen --input "Account|Contact 4|SystemUser 2"
 ```
 
 ### Struct output
 
 ```powershell
-xrm-id-gen --use-struct-ids --input "Contact 2"
+id-gen --use-struct-ids --input "Contact 2"
 ```
 
 ### Explicit `new Id<T>(...)` syntax
 
 ```powershell
-xrm-id-gen --use-explicit-new --input "Account"
+id-gen --use-explicit-new --input "Account"
 ```
 
 ---
@@ -374,7 +374,7 @@ xrm-id-gen --use-explicit-new --input "Account"
 Inside double quotes, `|` is a literal character. Prefer `--input` for clarity:
 
 ```powershell
-xrm-id-gen --input "Account 2|Contact"
+id-gen --input "Account 2|Contact"
 ```
 
 Avoid unquoted input containing `|`, which PowerShell may interpret as the pipeline operator.
