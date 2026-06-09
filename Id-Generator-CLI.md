@@ -54,10 +54,6 @@ If you are working in the source repo and have not installed the global tool, fr
 dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
 ```
 
-```bash
-dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
-```
-
 ### Install from a local build (contributors)
 
 ```powershell
