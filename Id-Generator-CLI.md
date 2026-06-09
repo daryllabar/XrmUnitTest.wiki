@@ -24,10 +24,6 @@ Install the global `idgen` tool:
 dotnet tool install -g DataverseUnitTest.IdGenerator.Cli
 ```
 
-```bash
-dotnet tool install -g DataverseUnitTest.IdGenerator.Cli
-```
-
 Then run:
 
 ```powershell
