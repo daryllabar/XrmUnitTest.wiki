@@ -24,6 +24,10 @@ Install the global `idgen` tool:
 dotnet tool install -g DataverseUnitTest.IdGenerator.Cli
 ```
 
+```bash
+dotnet tool install -g DataverseUnitTest.IdGenerator.Cli
+```
+
 Then run:
 
 ```powershell
@@ -51,6 +55,10 @@ dotnet tool uninstall -g DataverseUnitTest.IdGenerator.Cli
 If you are working in the source repo and have not installed the global tool, from the repository root:
 
 ```powershell
+dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
+```
+
+```bash
 dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
 ```
 
@@ -85,7 +93,9 @@ If no input option is provided and stdin is redirected, entity input is read fro
 
 | Option | Description |
 |--------|-------------|
-| `--from-csharp <path\|->` | Parse existing C# `Id<T>` definitions, preserve structure, regenerate GUIDs. Use `-` for stdin. |
+| `--from-csharp <container-name> <path\|->` | Parse `Id<T>` definitions from the given class/struct container and output entity input text. IDs are not regenerated. Use `-` for stdin. |
+
+`<container-name>` should be the fully-qualified nested class/struct name to parse, such as `TestExample.TestMethodNameClass.TestIds`. If the file contains multiple matching `Id<T>` containers, only the requested container and any nested containers within it are parsed.
 
 ### Generation options
 
@@ -227,24 +237,24 @@ public class ProjectIds
 idgen --settings-file .cursor/IdGeneratorSettings.json --input "Account|Contact 2|SystemUser"
 ```
 
-### Regenerate GUIDs from existing C#
+### Extract entity input from existing C#
 
-Use this when you want new GUIDs but the same property/class structure:
+Use this when you want to convert existing `Id<T>` definitions back into entity input text:
 
 ```powershell
-idgen --settings-file .cursor/IdGeneratorSettings.json --from-csharp path/to/MyTest.cs
+idgen --settings-file .cursor/IdGeneratorSettings.json --from-csharp TestExample.TestMethodNameClass.TestIds path/to/MyTest.cs
 ```
 
 From stdin (PowerShell):
 
 ```powershell
-Get-Content path/to/snippet.cs | idgen --settings-file .cursor/IdGeneratorSettings.json --from-csharp -
+Get-Content path/to/snippet.cs | idgen --settings-file .cursor/IdGeneratorSettings.json --from-csharp TestExample.TestMethodNameClass.TestIds -
 ```
 
 From stdin (bash):
 
 ```bash
-idgen --settings-file .cursor/IdGeneratorSettings.json --from-csharp - < snippet.cs
+idgen --settings-file .cursor/IdGeneratorSettings.json --from-csharp TestExample.TestMethodNameClass.TestIds - < snippet.cs
 ```
 
 ### Deterministic output for docs or examples
@@ -412,6 +422,8 @@ Provide one of:
 ### `No Id<T> definitions were found in the C# input`
 
 The `--from-csharp` input must contain parseable `Id<T>` properties or fields in the supported formats (class properties, nested classes, structs, or top-level properties).
+
+When parsing succeeds, the command outputs normalized entity input text rather than regenerated IDs.
 
 ### WinForms vs CLI settings
 
