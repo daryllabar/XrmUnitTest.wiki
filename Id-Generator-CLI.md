@@ -24,10 +24,6 @@ Install the global `idgen` tool:
 dotnet tool install -g DataverseUnitTest.IdGenerator.Cli
 ```
 
-```bash
-dotnet tool install -g DataverseUnitTest.IdGenerator.Cli
-```
-
 Then run:
 
 ```powershell
@@ -55,10 +51,6 @@ dotnet tool uninstall -g DataverseUnitTest.IdGenerator.Cli
 If you are working in the source repo and have not installed the global tool, from the repository root:
 
 ```powershell
-dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
-```
-
-```bash
 dotnet run --project IdGenerator.Cli -- --settings-file .cursor/IdGeneratorSettings.json --input "Account 2|Contact"
 ```
 
